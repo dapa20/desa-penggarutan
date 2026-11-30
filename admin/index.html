@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Pelaporan Infrastruktur Desa Penggarutan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <!-- Topbar Admin -->
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <div>
+        <h1 class="admin-title">Panel Admin — Pelaporan Infrastruktur Desa Penggarutan</h1>
+        <p class="admin-subtitle">
+          Kecamatan Bumiayu, Kabupaten Brebes • Login sebagai: <span id="adminUserLabel">Perangkat Desa</span>
+        </p>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html" class="btn btn-glass btn-sm">Lihat Beranda</a>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <!-- 4 Kartu Statistik -->
+      <div class="stats-grid stats-grid-4" style="margin-bottom:26px;">
+        <div class="stat-card">
+          <div class="stat-value" id="admTotal">0</div>
+          <div class="stat-label">Total Laporan Masuk</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value is-wait" id="admWait">0</div>
+          <div class="stat-label">Menunggu Verifikasi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value is-process" id="admProc">0</div>
+          <div class="stat-label">Sedang Diproses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value is-done" id="admDone">0</div>
+          <div class="stat-label">Selesai Ditangani</div>
+        </div>
+      </div>
+
+      <!-- Tabel Laporan Masuk -->
+      <div class="card table-card">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-title" style="font-size:20px; margin-bottom:2px;">Daftar Laporan Infrastruktur Masuk</h2>
+            <p class="section-subtitle" style="font-size:13px;">Ubah status penanganan, tambahkan catatan tindak lanjut, atau hubungi pelapor via WhatsApp.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <input type="search" id="admSearch" class="form-control" style="width:230px; padding:8px 12px;" placeholder="Cari tiket / pelapor / lokasi..." />
+            <select id="admFilterStatus" class="form-control" style="width:155px; padding:8px 12px;">
+              <option value="Semua">Status: Semua</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+            <select id="admFilterKat" class="form-control" style="width:185px; padding:8px 12px;">
+              <option value="Semua">Kategori: Semua</option>
+              <option value="Jalan Rusak">Jalan Rusak</option>
+              <option value="Jembatan">Jembatan</option>
+              <option value="Lampu Jalan (PJU)">Lampu Jalan (PJU)</option>
+              <option value="Drainase / Saluran Air">Drainase / Saluran Air</option>
+              <option value="Fasilitas Umum">Fasilitas Umum</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <button type="button" id="resetDemoBtn" class="btn btn-outline btn-sm" title="Kembalikan data contoh awal">Reset Demo</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width:140px;">Kode &amp; Tanggal</th>
+                <th style="width:170px;">Pelapor &amp; WA</th>
+                <th style="width:240px;">Kategori &amp; Lokasi</th>
+                <th style="width:120px;">Status</th>
+                <th>Catatan Tindak Lanjut</th>
+                <th style="width:210px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Update Status & Catatan -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <h2 class="section-title" id="editModalTitle" style="font-size:20px;">Update Tindak Lanjut Laporan</h2>
+      <p class="section-subtitle" id="editModalMeta" style="margin-bottom:16px;"></p>
+
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="editStatus">Status Penanganan</label>
+          <select id="editStatus" class="form-control" required>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Diproses">Diproses</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editCatatan">Catatan Tindak Lanjut Pemerintah Desa</label>
+          <textarea id="editCatatan" class="form-control" placeholder="Contoh: Tim teknis telah meninjau lokasi, perbaikan dijadwalkan hari Rabu." required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelEditBtn" class="btn btn-outline">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau Foto -->
+  <div class="modal-backdrop" id="admPhotoModal" role="dialog" aria-modal="true" aria-label="Pratinjau foto bukti">
+    <div class="modal-card" style="max-width:620px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong id="admPhotoTitle" style="font-size:15px;">Foto Bukti</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="admClosePhotoBtn">Tutup</button>
+      </div>
+      <img id="admPhotoImg" class="photo-modal-img" src="" alt="Foto bukti" />
+    </div>
+  </div>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

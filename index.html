@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pelaporan Infrastruktur — Desa Penggarutan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#beranda" class="brand">
+        <span>
+          <span class="brand-title" style="display:block;">Desa Penggarutan</span>
+          <span class="brand-sub" style="display:block;">Kec. Bumiayu • Kab. Brebes</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#beranda" class="active">Beranda</a>
+        <a href="#lapor">Lapor Masalah</a>
+        <a href="#pantau">Pantau Status</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="admin/login.html" class="btn btn-outline">Masuk Admin</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="beranda">
+    <!-- Latar Belakang Slideshow Desa -->
+    <div class="hero-slides" aria-hidden="true">
+      <img
+        src="image/hero-1.jpg"
+        alt=""
+        class="hero-slide hero-slide--1 is-active"
+        decoding="async"
+      >
+      <img
+        src="image/hero-2.jpg"
+        alt=""
+        class="hero-slide hero-slide--2"
+        decoding="async"
+      >
+      <img
+        src="image/hero-3.jpg"
+        alt=""
+        class="hero-slide hero-slide--3"
+        decoding="async"
+      >
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-badge">Portal Pelaporan Infrastruktur &amp; Fasilitas Desa</div>
+      <h1 class="hero-title">Layanan Pengaduan Infrastruktur Desa Penggarutan</h1>
+      <p class="hero-desc">
+        Sampaikan laporan kerusakan jalan, jembatan, lampu penerangan jalan (PJU), saluran air, maupun fasilitas umum di wilayah Desa Penggarutan, Kec. Bumiayu, Kab. Brebes secara cepat dan terpantau.
+      </p>
+
+      <div class="hero-actions-row">
+        <div class="hero-ctas">
+          <a href="#lapor" class="btn btn-accent">+ Laporkan Kerusakan</a>
+          <a href="#pantau" class="btn btn-glass">Cek Status Laporan</a>
+        </div>
+
+        <div class="hero-slider-controls" aria-label="Navigasi foto latar beranda">
+          <button type="button" class="hero-slider-btn" id="heroPrevBtn" aria-label="Foto sebelumnya" title="Foto sebelumnya">&#8249;</button>
+          <div class="hero-dots" role="tablist" aria-label="Pilih foto latar">
+            <button type="button" class="hero-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Foto 1: Persawahan senja Desa Penggarutan"></button>
+            <button type="button" class="hero-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Foto 2: Hamparan sawah keemasan"></button>
+            <button type="button" class="hero-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Foto 3: Jembatan rel kereta wilayah Bumiayu"></button>
+          </div>
+          <button type="button" class="hero-slider-btn" id="heroNextBtn" aria-label="Foto berikutnya" title="Foto berikutnya">&#8250;</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Ringkasan statistik laporan">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Laporan Masuk</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value is-process" id="statDiproses">0</div>
+          <div class="stat-label">Sedang Diproses Pemdes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value is-done" id="statSelesai">0</div>
+          <div class="stat-label">Selesai Ditangani</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Pelaporan Infrastruktur -->
+  <section class="section" id="lapor">
+    <div class="container container-narrow">
+      <div class="card form-card">
+        <div class="section-header">
+          <h2 class="section-title">Buat Laporan Infrastruktur Baru</h2>
+          <p class="section-subtitle">
+            Lengkapi data di bawah ini dengan jelas. Setelah dikirim, Anda akan langsung menerima Kode Tiket untuk memantau progres penanganan.
+          </p>
+        </div>
+
+        <div id="formError" class="alert-error" style="display:none;" role="alert"></div>
+
+        <form id="reportForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="namaPelapor">Nama Pelapor <span>*</span></label>
+              <input class="form-control" type="text" id="namaPelapor" name="nama_pelapor" placeholder="Contoh: Budi Santoso" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="noWa">Nomor WhatsApp <span>*</span></label>
+              <input class="form-control" type="tel" id="noWa" name="no_wa" placeholder="Contoh: 0812-3456-7890" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="kategori">Kategori Infrastruktur / Fasilitas <span>*</span></label>
+              <select class="form-control" id="kategori" name="kategori" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Jalan Rusak">Jalan Rusak / Berlubang</option>
+                <option value="Jembatan">Jembatan / Gorong-gorong</option>
+                <option value="Lampu Jalan (PJU)">Lampu Jalan (PJU)</option>
+                <option value="Drainase / Saluran Air">Drainase / Saluran Air</option>
+                <option value="Fasilitas Umum">Fasilitas Umum (Balai/Posyandu/Ibadah)</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lokasi">Lokasi Detail (Dusun / RT / RW) <span>*</span></label>
+              <input class="form-control" type="text" id="lokasi" name="lokasi" placeholder="Contoh: Dusun Krajan RT 02 / RW 01, dekat Balai Desa" required />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="deskripsi">Deskripsi Kerusakan <span>*</span></label>
+              <textarea class="form-control" id="deskripsi" name="deskripsi" placeholder="Jelaskan kondisi kerusakan, perkiraan ukuran lubang/kerusakan, serta dampaknya bagi warga sekitar..." required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="fotoInput">Foto Bukti Kerusakan (Opsional)</label>
+
+              <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fotoInput" accept="image/jpeg,image/png,image/webp" />
+                <div class="upload-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 15V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="upload-title">Klik untuk unggah foto kondisi lapangan</div>
+                <div class="upload-hint">Format JPG, PNG, atau WEBP • Ukuran maksimal 2 MB</div>
+              </div>
+
+              <div class="upload-preview" id="uploadPreview" style="display:none;">
+                <div class="upload-preview-left">
+                  <img id="uploadPreviewImg" class="upload-preview-img" src="" alt="Pratinjau foto bukti" />
+                  <div>
+                    <div id="uploadPreviewName" class="upload-preview-name">foto.jpg</div>
+                    <div class="upload-hint">Foto siap dilampirkan</div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" id="removePhotoBtn">Hapus Foto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <span class="form-note">* Nomor WhatsApp hanya digunakan petugas desa dan disamarkan di daftar publik.</span>
+            <button type="submit" class="btn btn-primary">Kirim Laporan Sekarang →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pantau Status & Daftar Laporan -->
+  <section class="section" id="pantau" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Pantau Status Laporan Warga</h2>
+        <p class="section-subtitle">
+          Cari berdasarkan Kode Tiket atau nama dusun/lokasi untuk melihat progres penanganan oleh Pemerintah Desa Penggarutan.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input type="search" id="searchInput" class="form-control search-input" placeholder="Cari kode tiket (INF-2026-0014) atau lokasi..." />
+        </div>
+
+        <div class="chip-group" id="filterChips" role="tablist" aria-label="Filter status laporan">
+          <button type="button" class="chip active" data-status="Semua">Semua (<span id="chipAll">0</span>)</button>
+          <button type="button" class="chip" data-status="Menunggu">Menunggu (<span id="chipWait">0</span>)</button>
+          <button type="button" class="chip" data-status="Diproses">Diproses (<span id="chipProc">0</span>)</button>
+          <button type="button" class="chip" data-status="Selesai">Selesai (<span id="chipDone">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="reports-grid" id="reportsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="kontak">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-heading">Pemerintah Desa Penggarutan</h3>
+          <p class="footer-text">
+            Jl. Raya Penggarutan No. 12, Kecamatan Bumiayu,<br />
+            Kabupaten Brebes, Provinsi Jawa Tengah 52273
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Jam Layanan Kantor Desa</h3>
+          <p class="footer-text">
+            Senin – Kamis: 08.00 – 15.00 WIB<br />
+            Jumat: 08.00 – 11.30 WIB
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Kontak Resmi</h3>
+          <p class="footer-text">
+            Telepon: (0289) 432-118<br />
+            Email: pemdes@penggarutan-brebes.desa.id
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pemerintah Desa Penggarutan, Kec. Bumiayu — Portal Pelaporan Infrastruktur</span>
+        <span>Prototipe HTML, CSS &amp; JS (Siap Migrasi PHP + MySQL)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Konfirmasi Tiket Berhasil -->
+  <div class="modal-backdrop" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+    <div class="modal-card modal-center">
+      <div class="modal-icon-ok" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="section-title" id="ticketModalTitle" style="font-size:22px;">Laporan Berhasil Dikirim!</h2>
+      <p class="section-subtitle">
+        Terima kasih telah berpartisipasi menjaga fasilitas Desa Penggarutan. Laporan Anda sudah tercatat di sistem.
+      </p>
+
+      <div class="ticket-box">
+        <div class="ticket-box-label">KODE TIKET LAPORAN ANDA</div>
+        <div class="ticket-code" id="modalTicketCode">INF-2026-0015</div>
+        <span class="badge badge-menunggu">
+          <span class="badge-dot"></span> Menunggu Verifikasi
+        </span>
+      </div>
+
+      <p class="form-note">Simpan atau salin kode tiket ini untuk melacak progres perbaikan di bagian Pantau Status.</p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="copyTicketBtn">Salin Kode</button>
+        <button type="button" class="btn btn-primary" id="trackTicketBtn">Pantau Laporan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox Foto Bukti -->
+  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-label="Pratinjau foto bukti">
+    <div class="modal-card" style="max-width:620px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong id="photoModalTitle" style="font-size:15px;">Foto Bukti Laporan</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="closePhotoModalBtn">Tutup</button>
+      </div>
+      <img id="photoModalImg" class="photo-modal-img" src="" alt="Foto bukti laporan" />
+    </div>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
